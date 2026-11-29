@@ -1,0 +1,29 @@
+{
+  "include": ["client/src/**/*", "shared/**/*", "server/**/*", "api/**/*", "global.d.ts"],
+  "exclude": ["node_modules", "build", "**/*.test.ts"],
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "./node_modules/typescript/tsbuildinfo",
+    "noEmit": true,
+    "module": "ESNext",
+    "strict": true,
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "jsx": "preserve",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "ignoreDeprecations": "5.0",
+    "types": ["node"],
+    "typeRoots": ["./api/types", "./node_modules/@types"],
+    "rootDir": ".",
+    "paths": {
+      "@/*": ["./client/src/*"],
+      "@shared/*": ["./shared/*"],
+      "@server/*": ["./server/*"]
+    },
+    "allowJs": true,
+    "checkJs": false
+  }
+}

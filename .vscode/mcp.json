@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "minepi": {
+      "type": "http",
+      "url": "https://developers.minepi.com/mcp"
+    }
+  }
+}
