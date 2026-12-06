@@ -15,7 +15,7 @@
 - **Script Used:** `update-production-database.js`
 
 ### ❌ API Response: STILL SHOWING ACTIVE
-- **Endpoint:** https://b4uesportspi.vercel.app/api/packages
+- **Endpoint:** https://b4uesports-seven.vercel.app/api/packages
 - **Response Shows:** `"isActive": true`
 - **Reason:** Vercel edge cache serving stale data
 
@@ -65,7 +65,7 @@ Vercel's edge cache typically expires within:
 - **After redeploy:** 2-5 minutes
 - **With cache headers:** As configured
 
-**Action:** Wait and check again at: https://b4uesportspi.vercel.app/api/packages
+**Action:** Wait and check again at: https://b4uesports-seven.vercel.app/api/packages
 
 ### Option 2: Manual Vercel Dashboard Redeploy
 If you have access to Vercel dashboard:
@@ -119,10 +119,10 @@ The Drizzle ORM correctly maps `isActive` (TypeScript) ↔ `is_active` (PostgreS
 ### Check Current Status:
 ```bash
 # Method 1: Browser
-Visit: https://b4uesportspi.vercel.app/api/packages
+Visit: https://b4uesports-seven.vercel.app/api/packages
 
 # Method 2: Command Line
-curl https://b4uesportspi.vercel.app/api/packages | grep -A 5 "0.06 UC"
+curl https://b4uesports-seven.vercel.app/api/packages | grep -A 5 "0.06 UC"
 
 # Method 3: Node Script
 node check-packages.js

@@ -70,7 +70,7 @@ If you have access to your Vercel PostgreSQL connection string:
 ## ✅ Expected Result
 
 After running the update, check:
-https://b4uesportspi.vercel.app/api/packages
+https://b4uesports-seven.vercel.app/api/packages
 
 You should see:
 ```json

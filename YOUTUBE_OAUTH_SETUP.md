@@ -11,7 +11,7 @@ When enabled, YouTube promotions are hidden until a viewer connects a Google/You
 3. Configure the OAuth consent screen with the app name, support email, privacy policy, and authorized domains.
 4. Create an OAuth client ID for a **Web application**.
 5. Add this exact redirect URI to the OAuth client:
-   `https://b4uesportspi.vercel.app/api/advertisements/youtube/oauth/callback`
+   `https://b4uesports-seven.vercel.app/api/advertisements/youtube/oauth/callback`
 6. During development, add the development callback URI separately, such as:
    `http://localhost:5000/api/advertisements/youtube/oauth/callback`
    The callback configured in `YOUTUBE_OAUTH_REDIRECT_URI` must match one of the Google OAuth client's authorized redirect URIs exactly.

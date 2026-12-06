@@ -27,7 +27,7 @@ The issue was caused by an incorrect configuration in the Pi Developer Portal wh
 3. Locate the "Backend URL" field
 4. Ensure it is set to the correct URL:
    ```
-   https://b4uesportspi.vercel.app/api/pinet/meta
+   https://b4uesports-seven.vercel.app/api/pinet/meta
    ```
 5. Make sure there are no duplicated path segments in the URL
 6. Click "Save" or "Update" to apply the corrected URL
@@ -36,7 +36,7 @@ The issue was caused by an incorrect configuration in the Pi Developer Portal wh
 
 1. Visit the endpoint directly in your browser:
    ```
-   https://b4uesportspi.vercel.app/api/pinet/meta
+   https://b4uesports-seven.vercel.app/api/pinet/meta
    ```
 2. Confirm that you receive a JSON response with the metadata structure
 3. Monitor application logs for any further metadata requests to ensure they use the correct path

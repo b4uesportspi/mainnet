@@ -94,7 +94,7 @@ async function deactivateTestPackage() {
       console.log('='.repeat(80));
       console.log('\nThe 0.06 UC package will disappear from your website within seconds.');
       console.log('No server restart required - the change is immediate!\n');
-      console.log('Visit: https://b4uesportspi.vercel.app/api/packages');
+      console.log('Visit: https://b4uesports-seven.vercel.app/api/packages');
       console.log('You should see "isActive": false for the 0.06 UC package.\n');
     } else {
       console.error('❌ Verification failed! Package is still active.');

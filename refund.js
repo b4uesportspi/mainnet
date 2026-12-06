@@ -1,7 +1,7 @@
 import fetch from 'node-fetch';
 import jwt from 'jsonwebtoken';
 
-const BASE = 'https://b4uesportspi.vercel.app';
+const BASE = 'https://b4uesports-seven.vercel.app';
 const OWNER_PI_UID = 'c8ade70c-7f39-4152-9b43-de252babfa80';
 const SESSION_SECRET = '4d8bc6f0d7bdd59b5546ef8090c4b81af0ad11a5ef9dbe2f9c60346d40dfea6a80c2312bc688cfe2e48b9f81688bf764';
 

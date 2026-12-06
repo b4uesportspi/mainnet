@@ -61,7 +61,7 @@ To enable backend metadata support:
 2. Select your application
 3. Navigate to "PiNet Settings"
 4. Set Metadata Support Type to "backend"
-5. Provide the valid backend URL: `https://b4uesportspi.vercel.app/api/pinet/meta`
+5. Provide the valid backend URL: `https://b4uesports-seven.vercel.app/api/pinet/meta`
 
 Note: The app must have a validated domain registered in the Pi Developer Portal before configuring PiNet settings.
 
@@ -148,7 +148,7 @@ The metadata structure has been validated against the PiNetMetadataDTO specifica
 
 To test the implementation:
 
-1. Visit the endpoint directly: `https://b4uesportspi.vercel.app/api/pinet/meta`
+1. Visit the endpoint directly: `https://b4uesports-seven.vercel.app/api/pinet/meta`
 2. Verify that the JSON response matches the expected structure
 3. Use the PiNet validation tool to confirm the DTO is valid
 
@@ -156,7 +156,7 @@ To test the implementation:
 
 If you encounter issues with the PiNet metadata endpoint:
 
-1. **Check for Duplicated Paths**: Ensure the backend URL in the Pi Developer Portal is correctly set to `https://b4uesportspi.vercel.app/api/pinet/meta` without any duplicated path segments
+1. **Check for Duplicated Paths**: Ensure the backend URL in the Pi Developer Portal is correctly set to `https://b4uesports-seven.vercel.app/api/pinet/meta` without any duplicated path segments
 2. **Verify Endpoint Accessibility**: Test the endpoint directly in your browser to confirm it returns the expected JSON metadata
 3. **Check Application Logs**: Monitor Vercel logs for any requests to the metadata endpoint and verify the paths are correct
 4. **Validate PiNet DTO**: Use the PiNet validation tool to ensure your metadata structure complies with the specification

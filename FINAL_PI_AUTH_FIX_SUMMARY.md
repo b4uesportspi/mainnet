@@ -25,7 +25,7 @@ The Pi Network authentication flow was hanging because the frontend was successf
 **Fix**:
 - Added proper base URL configuration for API calls
 - In development: Uses relative URLs (works with proxy)
-- In production: Uses the deployed Vercel app URL (`https://b4uesportspi.vercel.app`)
+- In production: Uses the deployed Vercel app URL (`https://b4uesports-seven.vercel.app`)
 - Updated both [apiRequest](file://c:\Users\HP\B4U%20Esports\client\src\lib\queryClient.ts#L15-L37) function and [getQueryFn](file://c:\Users\HP\B4U%20Esports\client\src\lib\queryClient.ts#L40-L85) to use the correct base URL
 
 ### 3. Database Schema Issues
@@ -66,7 +66,7 @@ To set these in Vercel:
 
 ### 2. Verify Pi App Configuration
 Ensure your Pi App in the Pi Developer Portal has the correct domain:
-- App domain should be set to: `https://b4uesportspi.vercel.app`
+- App domain should be set to: `https://b4uesports-seven.vercel.app`
 
 ### 3. Redeploy the Application
 After setting the environment variables, redeploy your application to apply all the fixes:
@@ -126,7 +126,7 @@ After deployment, verify the fix by:
 
 ### Incorrect origin / domain
 **Issue**: The Pi Browser expects your domain to match the app origin (configured in Developer Portal).
-**Solution**: Ensure your Pi App domain = `https://b4uesportspi.vercel.app` in the Pi Developer Dashboard.
+**Solution**: Ensure your Pi App domain = `https://b4uesports-seven.vercel.app` in the Pi Developer Dashboard.
 
 ### Pi SDK not initialized
 **Issue**: Missing or wrong initialization of Pi SDK.

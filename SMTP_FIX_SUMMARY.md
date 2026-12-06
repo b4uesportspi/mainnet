@@ -71,7 +71,7 @@ From Name: B4U Esports
    - Or manually redeploy from Vercel dashboard
 
 3. **Test Email Functionality**:
-   - Visit https://b4uesportspi.vercel.app
+   - Visit https://b4uesports-seven.vercel.app
    - Complete a test purchase
    - Verify email notifications are received
 

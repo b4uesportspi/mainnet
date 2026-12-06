@@ -62,10 +62,10 @@ export function PiNetworkProvider({ children }: PiNetworkProviderProps) {
         
         // Log origin for debugging
         console.log('Current window origin:', window.origin);
-        console.log('Expected origin for Pi Browser:', 'https://b4uesportspi.vercel.app');
+        console.log('Expected origin for Pi Browser:', 'https://b4uesports-seven.vercel.app');
         
         // Check if we're on the correct domain for Pi Browser
-        if (window.origin !== 'https://b4uesportspi.vercel.app') {
+        if (window.origin !== 'https://b4uesports-seven.vercel.app') {
           console.warn('Warning: Current origin does not match expected Pi Browser origin. This may cause authentication issues.');
         }
 

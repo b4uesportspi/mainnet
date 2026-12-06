@@ -23,7 +23,7 @@ Added better logging to track SDK initialization and authentication process.
 Pi Browser requires the exact origin to match what's registered in the Pi Developer Portal.
 
 ### Current Status
-The application should be using `https://b4uesportspi.vercel.app` which should match the registered domain.
+The application should be using `https://b4uesports-seven.vercel.app` which should match the registered domain.
 
 ### Enhancement Made
 Added origin checking and logging to verify the current domain matches the expected domain.
@@ -130,7 +130,7 @@ Monitor function logs for:
 Push all changes to trigger a new Vercel deployment.
 
 ### 2. Test in Pi Browser
-1. Visit `https://b4uesportspi.vercel.app`
+1. Visit `https://b4uesports-seven.vercel.app`
 2. Open browser developer tools
 3. Click "Sign in with Pi Network"
 4. Monitor console and network tabs
@@ -146,7 +146,7 @@ Push all changes to trigger a new Vercel deployment.
 **Solution**: Ensure the Pi SDK script is included in index.html and loads correctly.
 
 ### Issue 2: Origin mismatch
-**Solution**: Verify the domain in Pi Developer Portal matches exactly `https://b4uesportspi.vercel.app`.
+**Solution**: Verify the domain in Pi Developer Portal matches exactly `https://b4uesports-seven.vercel.app`.
 
 ### Issue 3: CORS errors
 **Solution**: Already fixed by adding proper CORS headers.

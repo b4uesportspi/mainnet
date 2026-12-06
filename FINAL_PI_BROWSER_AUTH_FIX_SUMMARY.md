@@ -69,7 +69,7 @@ res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Re
 Push all changes to trigger a new Vercel deployment.
 
 ### 2. Test in Pi Browser
-1. Visit `https://b4uesportspi.vercel.app`
+1. Visit `https://b4uesports-seven.vercel.app`
 2. Open browser developer tools
 3. Click "Sign in with Pi Network"
 4. Monitor console and network tabs
@@ -85,7 +85,7 @@ Push all changes to trigger a new Vercel deployment.
 **Solution**: Already fixed by adding proper CORS headers.
 
 ### Issue 2: Origin Mismatch
-**Solution**: Verify the domain in Pi Developer Portal matches exactly `https://b4uesportspi.vercel.app`.
+**Solution**: Verify the domain in Pi Developer Portal matches exactly `https://b4uesports-seven.vercel.app`.
 
 ### Issue 3: Silent Failures
 **Solution**: Enhanced logging will help identify where failures occur.
@@ -103,7 +103,7 @@ npx tsc
 ### Check Debug Endpoint
 After deployment, visit:
 ```
-https://b4uesportspi.vercel.app/api/debug/config
+https://b4uesports-seven.vercel.app/api/debug/config
 ```
 
 This should show CORS headers and configuration information.

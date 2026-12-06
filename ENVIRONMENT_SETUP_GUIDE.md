@@ -65,7 +65,7 @@ MARKETING_EMAIL_SECRET=6a6466bc9723dd50d99451b641cb806eea80a9e254113d3faf672d2ab
 ```
 ADMIN_EMAIL=info@b4uesports.com
 NETWORK=TESTNET
-APP_URL=http://localhost:3000
+APP_URL=http://localhost:5001
 NODE_ENV=development
 ```
 
@@ -92,6 +92,10 @@ You should see:
 ```bash
 npm run dev
 ```
+
+Open the local development app at **http://localhost:5001**. The server defaults
+to port `5001`; set `PORT` in `.env` to use a different port and update `APP_URL`
+to match.
 
 Monitor the logs for:
 ```

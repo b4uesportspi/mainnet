@@ -24,7 +24,7 @@ You need to add these secrets to your GitHub repository settings:
 - **Used for**: Weekly and monthly marketing email endpoints
 
 ### 3. `VERCEL_APP_URL`
-- **Value**: Your deployed Vercel app URL (e.g., `https://b4uesportspi.vercel.app`)
+- **Value**: Your deployed Vercel app URL (e.g., `https://b4uesports-seven.vercel.app`)
 - **Used for**: All cron job API calls
 
 ## How to Add Secrets

@@ -21,7 +21,7 @@
 ### 2. Frontend API Request Handling (client/src/lib/queryClient.ts)
 - Added proper base URL configuration for API calls
 - In development: Uses relative URLs (works with proxy)
-- In production: Uses the deployed Vercel app URL (`https://b4uesportspi.vercel.app`)
+- In production: Uses the deployed Vercel app URL (`https://b4uesports-seven.vercel.app`)
 - Updated both [apiRequest](file://c:\Users\HP\B4U%20Esports\client\src\lib\queryClient.ts#L15-L37) function and [getQueryFn](file://c:\Users\HP\B4U%20Esports\client\src\lib\queryClient.ts#L40-L85) to use the correct base URL
 
 ## Required Actions
@@ -41,7 +41,7 @@ To set these in Vercel:
 
 ### 2. Verify Pi App Configuration
 Ensure your Pi App in the Pi Developer Portal has the correct domain:
-- App domain should be set to: `https://b4uesportspi.vercel.app`
+- App domain should be set to: `https://b4uesports-seven.vercel.app`
 
 ### 3. Redeploy the Application
 After setting the environment variables, redeploy your application to apply the changes.

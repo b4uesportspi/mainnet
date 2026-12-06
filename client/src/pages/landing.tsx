@@ -255,7 +255,7 @@ export default function Landing() {
             <Button
               className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold py-5 shadow-lg shadow-purple-900/30 gap-2"
               onClick={() => {
-                const targetUrl = typeof window !== 'undefined' ? window.location.href : 'https://b4uesportspi.vercel.app';
+                const targetUrl = typeof window !== 'undefined' ? window.location.href : 'https://b4uesports-seven.vercel.app';
                 window.location.href = `pi://${targetUrl.replace(/^https?:\/\//, '')}`;
               }}
             >
@@ -267,7 +267,7 @@ export default function Landing() {
               variant="outline"
               className="w-full border-slate-700 text-slate-300 hover:bg-slate-800 gap-2"
               onClick={() => {
-                const url = typeof window !== 'undefined' ? window.location.href : 'https://b4uesportspi.vercel.app';
+                const url = typeof window !== 'undefined' ? window.location.href : 'https://b4uesports-seven.vercel.app';
                 navigator.clipboard?.writeText?.(url);
                 setCopiedLink(true);
                 setTimeout(() => setCopiedLink(false), 2500);

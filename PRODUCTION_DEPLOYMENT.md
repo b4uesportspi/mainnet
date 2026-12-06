@@ -116,7 +116,7 @@ npm start
 ## ✅ Step 4: Verify Production Deployment
 
 ### 1. Check App is Running
-- Open your production URL (e.g., https://b4uesportspi.vercel.app)
+- Open your production URL (e.g., https://b4uesports-seven.vercel.app)
 - Verify app loads correctly
 
 ### 2. Test AI Chat

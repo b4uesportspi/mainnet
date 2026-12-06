@@ -47,7 +47,7 @@ These fixes have already been implemented and deployed:
 
 ## Testing After Redeployment
 
-1. Visit your app: https://b4uesportspi.vercel.app
+1. Visit your app: https://b4uesports-seven.vercel.app
 2. Try to sign in with Pi Network
 3. Check Vercel function logs for any errors
 4. The authentication should now complete successfully
@@ -62,7 +62,7 @@ These fixes have already been implemented and deployed:
 
 If you continue to have issues after updating the environment variables:
 1. Check Vercel function logs for detailed error messages
-2. Verify your Pi App domain is set to `https://b4uesportspi.vercel.app` in the Pi Developer Portal
+2. Verify your Pi App domain is set to `https://b4uesports-seven.vercel.app` in the Pi Developer Portal
 3. Ensure your Pi Network server API key is correct and active
 
 ## Verification Command

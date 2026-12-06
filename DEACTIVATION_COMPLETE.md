@@ -54,7 +54,7 @@ This will show you the actual database state (already shows `is_active: false`)
 
 ### Method 2: Wait for Cache to Expire
 Wait 5-10 minutes, then check:
-https://b4uesportspi.vercel.app/api/packages
+https://b4uesports-seven.vercel.app/api/packages
 
 Look for the 0.06 UC package - it should show `"isActive": false` or be filtered out entirely.
 

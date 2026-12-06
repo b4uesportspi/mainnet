@@ -3,7 +3,7 @@
 ## How to Check if All Packages Are Loaded
 
 ### Method 1: Through the Dashboard UI
-1. Open your app: https://b4uesportspi.vercel.app
+1. Open your app: https://b4uesports-seven.vercel.app
 2. Go to Dashboard
 3. Check "PREMIUM PACKAGE SHOP" section
 4. You should see:
@@ -30,7 +30,7 @@
 ### Method 2: Through API Endpoint
 Open this URL in browser or use curl:
 ```
-https://b4uesportspi.vercel.app/api/packages
+https://b4uesports-seven.vercel.app/api/packages
 ```
 
 You should see **75+ packages** in the JSON response.

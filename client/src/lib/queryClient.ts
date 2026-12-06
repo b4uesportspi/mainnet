@@ -10,11 +10,11 @@ const getApiBaseUrl = () => {
       return '';
     } else {
       // In production, use the deployed Vercel app URL
-      return 'https://b4uesportspi.vercel.app';
+      return 'https://b4uesports-seven.vercel.app';
     }
   }
   // For server-side rendering, use the Vercel URL
-  return 'https://b4uesportspi.vercel.app';
+  return 'https://b4uesports-seven.vercel.app';
 };
 
 const API_BASE_URL = getApiBaseUrl();

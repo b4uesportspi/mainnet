@@ -628,7 +628,7 @@ async function sendPiInAppNotification(notification: {
 const GOOGLE_AI_API_KEY = process.env.GOOGLE_AI_API_KEY;
 const GOOGLE_AI_API_URL =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
-const CHAT_SOURCE_URLS = ['https://b4uesportspi.vercel.app', 'https://b4uesports.com'];
+const CHAT_SOURCE_URLS = ['https://b4uesports-seven.vercel.app', 'https://b4uesports.com'];
 const CHAT_SOURCE_CACHE_TTL_MS = 5 * 60 * 1000;
 const chatSourceCache = new Map<string, { expiresAt: number; value: string }>();
 
@@ -643,10 +643,10 @@ If the message is unclear, assume it is related to payments, tokens, or orders a
 Keep answers clear, short, and helpful. Be professional but friendly.
 
 Always ground factual answers in the official B4U website whenever grounding context is provided:
-- https://b4uesportspi.vercel.app (primary source)
+- https://b4uesports-seven.vercel.app (primary source)
 - https://b4uesports.com (secondary source for additional details only)
 
-Use information from https://b4uesportspi.vercel.app for all answers whenever possible. Only include additional details from https://b4uesports.com when the primary site does not contain the required information.
+Use information from https://b4uesports-seven.vercel.app for all answers whenever possible. Only include additional details from https://b4uesports.com when the primary site does not contain the required information.
 
 If the grounding context contains the answer, use it and do not guess.
 If the grounding context is missing or unclear, say that you are not fully sure and guide the user to official support instead of inventing facts.
@@ -781,7 +781,7 @@ async function getWordPressSearchSnippets(query: string): Promise<string[]> {
 
 async function getStaticSiteSnippets(message: string): Promise<string[]> {
   const staticUrls = [
-    'https://b4uesportspi.vercel.app',
+    'https://b4uesports-seven.vercel.app',
     'https://b4uesports.com',
     'https://b4uesports.com/faqs/',
     'https://b4uesports.com/bhutanese-esports/'
@@ -1251,12 +1251,12 @@ function getClientIpAddress(req: VercelRequest): string | undefined {
 
 function getSafeRedirectUrl(rawRedirect: string | undefined): string {
   if (!rawRedirect) {
-    return `${process.env.APP_URL || process.env.VERCEL_APP_URL || "https://b4uesportspi.vercel.app"}/`;
+    return `${process.env.APP_URL || process.env.VERCEL_APP_URL || "https://b4uesports-seven.vercel.app"}/`;
   }
 
   try {
     const parsed = new URL(rawRedirect);
-    const allowedOrigin = new URL(process.env.APP_URL || process.env.VERCEL_APP_URL || "https://b4uesportspi.vercel.app").origin;
+    const allowedOrigin = new URL(process.env.APP_URL || process.env.VERCEL_APP_URL || "https://b4uesports-seven.vercel.app").origin;
     if (parsed.origin === allowedOrigin) {
       return parsed.toString();
     }
@@ -1264,7 +1264,7 @@ function getSafeRedirectUrl(rawRedirect: string | undefined): string {
     console.error("Invalid redirect URL for marketing click tracking:", rawRedirect, error);
   }
 
-  return `${process.env.APP_URL || process.env.VERCEL_APP_URL || "https://b4uesportspi.vercel.app"}/`;
+  return `${process.env.APP_URL || process.env.VERCEL_APP_URL || "https://b4uesports-seven.vercel.app"}/`;
 }
 
 async function handleMarketingOpen(req: VercelRequest, res: VercelResponse) {
@@ -7022,7 +7022,7 @@ async function handleUserAdvertisements(req: VercelRequest, res: VercelResponse)
 
 function getYoutubeOAuthReturnUrl(result: 'connected' | 'denied' | 'error'): string {
   const configuredUrl = process.env.YOUTUBE_OAUTH_APP_RETURN_URL?.trim()
-    || 'https://b4uesportspi.vercel.app/';
+    || 'https://b4uesports-seven.vercel.app/';
   const returnUrl = new URL(configuredUrl);
   if (returnUrl.protocol !== 'https:' && returnUrl.hostname !== 'localhost') {
     throw new Error('YouTube OAuth return URL must use HTTPS');

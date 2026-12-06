@@ -51,7 +51,7 @@ var dotenv = require("dotenv");
 dotenv.config();
 var GOOGLE_AI_API_KEY = process.env.GOOGLE_AI_API_KEY;
 var GOOGLE_AI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
-var PRIMARY_CHAT_SOURCE_URL = "https://b4uesportspi.vercel.app";
+var PRIMARY_CHAT_SOURCE_URL = "https://b4uesports-seven.vercel.app";
 var SECONDARY_CHAT_SOURCE_URL = "https://b4uesports.com";
 var CHAT_SOURCE_CACHE_TTL_MS = 5 * 60 * 1000;
 var chatSourceCache = new Map();

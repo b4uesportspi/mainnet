@@ -34,7 +34,7 @@ Before configuring PiNet metadata support, ensure that:
 1. Locate the "Backend URL" field
 2. Enter the following URL:
    ```
-   https://b4uesportspi.vercel.app/api/pinet/meta
+   https://b4uesports-seven.vercel.app/api/pinet/meta
    ```
 3. Ensure the URL is correct and does not contain duplicated path segments
 4. Verify that the URL exactly matches the pattern above with only one `/api/pinet/meta` path
@@ -52,7 +52,7 @@ After configuration, you can verify that the setup is working correctly:
 
 1. Visit the endpoint directly in your browser:
    ```
-   https://b4uesportspi.vercel.app/api/pinet/meta
+   https://b4uesports-seven.vercel.app/api/pinet/meta
    ```
 2. Confirm that you receive a JSON response with the metadata structure
 
@@ -95,7 +95,7 @@ You can monitor these logs through your Vercel dashboard or logging solution.
 
 The implemented backend endpoint:
 
-- **URL**: `https://b4uesportspi.vercel.app/api/pinet/meta`
+- **URL**: `https://b4uesports-seven.vercel.app/api/pinet/meta`
 - **Method**: GET
 - **Parameters**: `pathname` (URL-encoded path)
 - **Response**: JSON object matching PiNetMetadataDTO specification

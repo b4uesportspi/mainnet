@@ -146,7 +146,7 @@ This ensures:
 
 ## Production URL
 
-https://b4uesportspi.vercel.app
+https://b4uesports-seven.vercel.app
 
 ## Monitoring
 

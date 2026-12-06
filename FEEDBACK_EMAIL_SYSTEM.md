@@ -329,7 +329,7 @@ background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
 ### Change Redirect URL
 
 ```typescript
-const feedbackURL = `${process.env.APP_URL || 'https://b4uesportspi.vercel.app'}/dashboard#feedback`;
+const feedbackURL = `${process.env.APP_URL || 'https://b4uesports-seven.vercel.app'}/dashboard#feedback`;
 ```
 
 ---
@@ -350,7 +350,7 @@ SMTP_FROM=info@b4uesports.com
 SMTP_FROM_NAME=B4U Esports
 
 # App URL
-APP_URL=https://b4uesportspi.vercel.app
+APP_URL=https://b4uesports-seven.vercel.app
 
 # Database
 DATABASE_URL=postgresql://...

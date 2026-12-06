@@ -881,6 +881,10 @@ npm run db:init
 npm run dev
 ```
 
+Open the local development app at **http://localhost:5001** (the default server
+port). If you set a different `PORT` in `.env`, use that port in the URL and
+update `APP_URL` to match.
+
 ### Production Deployment
 ```bash
 # Build for production

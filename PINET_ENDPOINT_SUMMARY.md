@@ -154,7 +154,7 @@ To enable the backend metadata support:
 2. Select your application
 3. Navigate to "PiNet Settings"
 4. Set Metadata Support Type to "backend"
-5. Provide the backend URL: `https://b4uesportspi.vercel.app/api/pinet/meta`
+5. Provide the backend URL: `https://b4uesports-seven.vercel.app/api/pinet/meta`
 6. Save the configuration
 
 ## Validation
@@ -192,7 +192,7 @@ To resolve the duplicated path issue in the PiNet metadata endpoint:
    - Go to the Pi Developer Portal
    - Navigate to your application's PiNet Settings
    - Check the "Backend URL" field
-   - Ensure it is set to the correct URL: `https://b4uesportspi.vercel.app/api/pinet/meta`
+   - Ensure it is set to the correct URL: `https://b4uesports-seven.vercel.app/api/pinet/meta`
    - Make sure there are no duplicated path segments in the URL
 
 2. **Save Configuration**
@@ -202,7 +202,7 @@ To resolve the duplicated path issue in the PiNet metadata endpoint:
 3. **Test the Endpoint**
    - Visit the endpoint directly in your browser:
      ```
-     https://b4uesportspi.vercel.app/api/pinet/meta
+     https://b4uesports-seven.vercel.app/api/pinet/meta
      ```
    - Confirm that you receive a JSON response with the metadata structure
 

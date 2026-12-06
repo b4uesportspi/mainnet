@@ -560,7 +560,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const getYoutubeOAuthReturnUrl = (result: 'connected' | 'denied' | 'error') => {
     const configuredUrl = process.env.YOUTUBE_OAUTH_APP_RETURN_URL?.trim()
-      || 'http://localhost:3000/';
+      || 'http://localhost:5001/';
     const returnUrl = new URL(configuredUrl);
     if (returnUrl.protocol !== 'https:' && returnUrl.hostname !== 'localhost') {
       throw new Error('YouTube OAuth return URL must use HTTPS');

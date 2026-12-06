@@ -2489,7 +2489,7 @@ export default function Dashboard() {
   logout();
 
   // 4️⃣ Redirect to your landing page
-  window.location.href = 'https://b4uesportspi.vercel.app';
+  window.location.href = 'https://b4uesports-seven.vercel.app';
 };
 
   const formatWalletAddress = (address: string) => {

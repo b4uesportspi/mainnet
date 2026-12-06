@@ -55,7 +55,7 @@ After updating the environment variables:
 ### Step 1: Test the Debug Endpoint
 After redeployment, visit:
 ```
-https://b4uesportspi.vercel.app/api/debug/config
+https://b4uesports-seven.vercel.app/api/debug/config
 ```
 
 You should see a response like:
@@ -72,7 +72,7 @@ You should see a response like:
 ```
 
 ### Step 2: Test Pi Authentication
-1. Visit https://b4uesportspi.vercel.app
+1. Visit https://b4uesports-seven.vercel.app
 2. Click "Sign in with Pi Network"
 3. The authentication should now complete successfully
 

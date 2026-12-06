@@ -15,7 +15,7 @@ Add the following secrets to your GitHub repository (Settings → Secrets and va
 - **Used for**: Weekly and monthly marketing email endpoints
 
 ### 3. `VERCEL_APP_URL`
-- **Value**: Your deployed Vercel app URL (e.g., `https://b4uesportspi.vercel.app`)
+- **Value**: Your deployed Vercel app URL (e.g., `https://b4uesports-seven.vercel.app`)
 - **Used for**: All cron job API calls
 
 ## Required Environment Variables (Vercel)

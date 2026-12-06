@@ -1640,7 +1640,7 @@ async function handleIncompletePayment(req: VercelRequest, res: VercelResponse) 
       try {
         // Report incomplete payment to the main server API
         // Use the deployed Vercel app URL for server API calls
-        const serverUrl = process.env.SERVER_BASE_URL || 'https://b4uesportspi.vercel.app';
+        const serverUrl = process.env.SERVER_BASE_URL || 'https://b4uesports-seven.vercel.app';
         
         const serverResponse = await fetch(`${serverUrl}/api/payment/incomplete`, {
           method: 'POST',

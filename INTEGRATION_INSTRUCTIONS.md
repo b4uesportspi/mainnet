@@ -41,7 +41,7 @@ SMTP_FROM_NAME=B4U Esports
 
 # Network Configuration
 NETWORK=MAINNET
-APP_URL=https://b4uesportspi.vercel.app
+APP_URL=https://b4uesports-seven.vercel.app
 
 # Other
 NODE_ENV=production

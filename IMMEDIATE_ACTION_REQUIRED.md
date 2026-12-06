@@ -42,7 +42,7 @@ When you try to sign in:
 
 After redeployment, visit this URL to verify your configuration:
 ```
-https://b4uesportspi.vercel.app/api/debug/config
+https://b4uesports-seven.vercel.app/api/debug/config
 ```
 
 You should see:

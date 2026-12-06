@@ -14,7 +14,7 @@ const MAX_CAMPAIGN_RECIPIENTS_PER_PERIOD = 95;
 const BASE_APP_URL =
   process.env.APP_URL ||
   process.env.VERCEL_APP_URL ||
-  "https://b4uesportspi.vercel.app";
+  "https://b4uesports-seven.vercel.app";
 
 const OFFER_CONFIG = {
   discountPercent: 2,
