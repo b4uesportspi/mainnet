@@ -2489,8 +2489,8 @@ export default function Dashboard() {
   // 3️⃣ Reset auth state
   logout();
 
-  // 4️⃣ Redirect to your landing page
-  window.location.href = 'https://b4uesportspi.vercel.app';
+  // 4️⃣ Redirect to your landing page on the current origin
+  window.location.href = '/';
 };
 
   const formatWalletAddress = (address: string) => {

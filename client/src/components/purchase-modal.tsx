@@ -7,15 +7,13 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Minus, Plus } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { usePiNetwork } from '@/hooks/use-pi-network';
+import { usePiNetwork, isPiSandboxMode } from '@/hooks/use-pi-network';
 import { usePiAds, PiAdsHook } from '@/hooks/use-pi-ads';
 import { GAME_LOGOS } from '@/lib/constants';
 import { apiRequest } from '@/lib/queryClient';
 import type { Package } from '@/types/pi-network';
 import bcrypt from 'bcryptjs';
 import { adSessionManager } from '@/lib/ad-frequency-manager';
-
-const isPiSandboxMode = String(import.meta.env.VITE_PI_SANDBOX_MODE ?? 'false').toLowerCase() === 'true';
 
 interface PurchaseModalProps {
   isOpen: boolean;

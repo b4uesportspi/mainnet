@@ -313,7 +313,7 @@ export default function Whitepaper() {
               <ul className="list-disc pl-6 space-y-2 enhanced-paragraph">
                 <li><strong>Transaction Fees</strong>: Small percentage fee on each gaming currency purchase</li>
                 <li><strong>Premium Packages</strong>: Special offers and bundles with higher margins</li>
-                <li><strong>Partnership Revenue</strong>: Revenue sharing with game publishers</li>
+                <li><strong>Tournament & Promotion Services</strong>: Entry fees for skill-based esports tournaments and promotional listings</li>
                 <li><strong>Advertising</strong>: Pi App Platform Ads integration</li>
               </ul>
               
@@ -561,27 +561,27 @@ export default function Whitepaper() {
             <CardHeader>
               <CardTitle className="flex items-center">
                 <i className="fas fa-handshake text-gaming-blue mr-3"></i>
-                <span className="highlighted-title">Partnerships</span>
+                <span className="highlighted-title">Integrations & Ecosystem</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="prose prose-invert max-w-none">
               <h3 className="text-xl font-semibold mb-3">Pi Network</h3>
               <p className="enhanced-paragraph">
-                Our foundational partnership with Pi Network enables secure, innovative cryptocurrency transactions for gaming purchases.
+                B4U Esports is independently built on the Pi Network platform using the official Pi SDK for user authentication and Pi payments. B4U Esports is not officially affiliated with or endorsed by the Pi Core Team or SocialChain Inc.
               </p>
               
-              <h3 className="text-xl font-semibold mb-3 mt-6">Game Publishers</h3>
+              <h3 className="text-xl font-semibold mb-3 mt-6">Supported Games</h3>
               <p className="enhanced-paragraph">
-                We have established partnerships with major game publishers to ensure legitimate and secure currency delivery:
+                We support digital currency top-up services for popular gaming titles, fulfilled through verified distribution channels:
               </p>
               <ul className="list-disc pl-6 space-y-2 enhanced-paragraph">
                 <li>PUBG Mobile (Tencent/Krafton)</li>
                 <li>Mobile Legends: Bang Bang (Moonton)</li>
               </ul>
               
-              <h3 className="text-xl font-semibold mb-3 mt-6">Technology Partners</h3>
+              <h3 className="text-xl font-semibold mb-3 mt-6">Technology Stack</h3>
               <p className="enhanced-paragraph">
-                We collaborate with leading technology providers to enhance our platform capabilities and security.
+                We rely on modern cloud, database, and security providers to maintain reliable platform operations and protect user data.
               </p>
             </CardContent>
           </Card>

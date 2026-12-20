@@ -30,8 +30,8 @@ export default function OurHistory() {
     },
     {
       year: "2024",
-      title: "Pi Network Partnership",
-      description: "Strategic partnership with Pi Network established, becoming one of the first gaming platforms to integrate Pi cryptocurrency.",
+      title: "Pi Network Integration",
+      description: "Integrated the Pi Network SDK to enable Pi authentication and Pi Mainnet payments for gaming top-ups.",
       icon: "fa-handshake",
       color: "bg-gaming-purple"
     },
@@ -350,7 +350,7 @@ export default function OurHistory() {
             <CardHeader>
               <CardTitle className="flex items-center">
                 <i className="fas fa-handshake text-gaming-purple mr-3"></i>
-                <span className="highlighted-title">Strategic Partnerships</span>
+                <span className="highlighted-title">Ecosystem Integrations</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="prose prose-invert max-w-none">
@@ -365,7 +365,7 @@ export default function OurHistory() {
                   <div>
                     <h4 className="text-lg font-semibold highlighted-title">Pi Network</h4>
                     <p className="text-muted-foreground enhanced-paragraph">
-                      Our foundational partnership with Pi Network enables secure, innovative cryptocurrency transactions for gaming purchases.
+                      Built for the Pi Network ecosystem using the official Pi SDK for authentication and secure Pi payments. B4U Esports is an independent app and is not affiliated with or endorsed by the Pi Core Team.
                     </p>
                   </div>
                 </div>
@@ -380,7 +380,7 @@ export default function OurHistory() {
                   <div>
                     <h4 className="text-lg font-semibold highlighted-title">PUBG Mobile Ecosystem</h4>
                     <p className="text-muted-foreground enhanced-paragraph">
-                      Authorized integration with PUBG Mobile's UC system, ensuring legitimate and secure currency delivery.
+                      Provides UC top-up services for PUBG Mobile players with fast, verified delivery.
                     </p>
                   </div>
                 </div>
@@ -395,7 +395,7 @@ export default function OurHistory() {
                   <div>
                     <h4 className="text-lg font-semibold highlighted-title">Mobile Legends: Bang Bang</h4>
                     <p className="text-muted-foreground enhanced-paragraph">
-                      Official partnership for Diamond delivery services, expanding our reach in the MOBA gaming community.
+                      Provides Diamond top-up services for Mobile Legends: Bang Bang players across the MOBA gaming community.
                     </p>
                   </div>
                 </div>

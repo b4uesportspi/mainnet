@@ -18,7 +18,7 @@ interface PiNetworkContextType {
 }
 
 const PiNetworkContext = createContext<PiNetworkContextType | undefined>(undefined);
-const isPiSandboxMode = !import.meta.env.PROD &&
+export const isPiSandboxMode = !import.meta.env.PROD &&
   String(import.meta.env.VITE_PI_SANDBOX_MODE ?? 'true').toLowerCase() === 'true';
 
 interface PiNetworkProviderProps {

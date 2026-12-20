@@ -49,7 +49,8 @@ export default function SuccessModal({
   const handleShare = async () => {
     setIsSharing(true);
     try {
-      const receiptContent = `========================================\nB4U ESPORTS - OFFICIAL TRANSACTION RECEIPT\n========================================\nStatus: Verified on Pi Network\nTitle: ${title}\nDetails: ${message}${rewardAmount ? `\nReward: ${rewardAmount} ${rewardLabel}` : ''}\nDate: ${new Date().toUTCString()}\nApp: https://b4uesportspi.vercel.app\n========================================\nThank you for choosing B4U Esports!`;
+      const appUrl = typeof window !== 'undefined' ? window.location.origin : 'https://b4uesports-seven.vercel.app';
+      const receiptContent = `========================================\nB4U ESPORTS - OFFICIAL TRANSACTION RECEIPT\n========================================\nStatus: Verified on Pi Network\nTitle: ${title}\nDetails: ${message}${rewardAmount ? `\nReward: ${rewardAmount} ${rewardLabel}` : ''}\nDate: ${new Date().toUTCString()}\nApp: ${appUrl}\n========================================\nThank you for choosing B4U Esports!`;
 
       let sharedViaFile = false;
       // Check if native Pi.shareFile or navigator file sharing is available
