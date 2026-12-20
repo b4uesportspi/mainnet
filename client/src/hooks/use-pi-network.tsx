@@ -18,7 +18,8 @@ interface PiNetworkContextType {
 }
 
 const PiNetworkContext = createContext<PiNetworkContextType | undefined>(undefined);
-const isPiSandboxMode = String(import.meta.env.VITE_PI_SANDBOX_MODE ?? 'false').toLowerCase() === 'true';
+const isPiSandboxMode = !import.meta.env.PROD &&
+  String(import.meta.env.VITE_PI_SANDBOX_MODE ?? 'true').toLowerCase() === 'true';
 
 interface PiNetworkProviderProps {
   children: ReactNode;
@@ -60,13 +61,12 @@ export function PiNetworkProvider({ children }: PiNetworkProviderProps) {
         window.addEventListener("error", (e) => console.log("Global Error:", e.error));
         window.addEventListener("unhandledrejection", (e) => console.log("Unhandled:", e.reason));
         
-        // Log origin for debugging
-        console.log('Current window origin:', window.origin);
-        console.log('Expected origin for Pi Browser:', 'https://b4uesportspi.vercel.app');
-        
-        // Check if we're on the correct domain for Pi Browser
-        if (window.origin !== 'https://b4uesportspi.vercel.app') {
-          console.warn('Warning: Current origin does not match expected Pi Browser origin. This may cause authentication issues.');
+        const piAppOrigins = new Set([
+          'https://b4uesports.pinet.com',
+          'https://b4uesports-seven.vercel.app',
+        ]);
+        if (!piAppOrigins.has(window.location.origin)) {
+          console.warn('Pi app is running on an origin not configured in Pi Developer Portal:', window.location.origin);
         }
 
         // ── Restore session from piStorage if token exists ──
