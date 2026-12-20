@@ -83,8 +83,11 @@ export class PiSDK {
       throw new Error('Failed to load Pi SDK. Please refresh the page and try again.');
     }
 
-    // Create a new initialization promise
-    this.initializationPromise = this.initializeWithRetry(sandbox);
+    // Create a new initialization promise (clear it if it fails so retries can run)
+    this.initializationPromise = this.initializeWithRetry(sandbox).catch((error) => {
+      this.initializationPromise = null;
+      throw error;
+    });
     return this.initializationPromise;
   }
 
@@ -101,9 +104,23 @@ export class PiSDK {
         // Check if script is already being loaded
         const existingScript = document.querySelector('script[src="https://sdk.minepi.com/pi-sdk.js"]');
         if (existingScript) {
+          let settled = false;
+          const finish = (cb: () => void) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeoutId);
+            cb();
+          };
+          const timeoutId = window.setTimeout(() => {
+            if (window.Pi) {
+              finish(() => resolve());
+            } else {
+              finish(() => reject(new Error('Pi SDK script timed out')));
+            }
+          }, 5000);
           // Script is already in the DOM, wait for it to load
-          existingScript.addEventListener('load', () => resolve());
-          existingScript.addEventListener('error', () => reject(new Error('Failed to load Pi SDK script')));
+          existingScript.addEventListener('load', () => finish(() => resolve()), { once: true });
+          existingScript.addEventListener('error', () => finish(() => reject(new Error('Failed to load Pi SDK script'))), { once: true });
           return;
         }
 

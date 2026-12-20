@@ -147,11 +147,29 @@ export function PiNetworkProvider({ children }: PiNetworkProviderProps) {
       const urlParams = new URLSearchParams(window.location.search);
       const referralCode = urlParams.get('ref');
       
-      // 🆕 Include wallet_address and in_app_notifications scopes per latest Pi Network developer capabilities
-      const authResult = await piSDK.authenticate(
-        ['username', 'payments', 'wallet_address', 'in_app_notifications'], 
-        onIncompletePaymentFound
-      );
+      // Include wallet_address and in_app_notifications scopes; fall back if
+      // in_app_notifications is not yet enabled for this app in Pi Developer Portal.
+      let authResult;
+      try {
+        authResult = await piSDK.authenticate(
+          ['username', 'payments', 'wallet_address', 'in_app_notifications'],
+          onIncompletePaymentFound
+        );
+      } catch (scopeError: any) {
+        const msg = String(scopeError?.message || '').toLowerCase();
+        const isCancelled = msg.includes('cancel') || msg.includes('denied') || msg.includes('rejected');
+        const isScopeUnsupported =
+          !isCancelled &&
+          (msg.includes('scope') || msg.includes('in_app_notifications') || msg.includes('not available') || msg.includes('not enabled'));
+        if (!isScopeUnsupported) {
+          throw scopeError;
+        }
+        console.warn('Retrying Pi authentication without in_app_notifications scope:', scopeError?.message);
+        authResult = await piSDK.authenticate(
+          ['username', 'payments', 'wallet_address'],
+          onIncompletePaymentFound
+        );
+      }
       console.log('Pi SDK authentication completed');
       
       if (!authResult) {
@@ -224,14 +242,19 @@ export function PiNetworkProvider({ children }: PiNetworkProviderProps) {
       console.error('Authentication error:', error);
       
       // Provide better error messaging for different types of issues
-      let errorMessage = (error as Error).message;
+      let errorMessage = (error as Error).message || 'Authentication failed. Please try again.';
+      const lowerMessage = errorMessage.toLowerCase();
       
-      // Handle scope/permission related issues
-      if (errorMessage.includes('scope') || errorMessage.includes('payment') || errorMessage.includes('auth') || errorMessage.includes('permissions') || errorMessage.includes('wallet')) {
+      // Handle scope/permission related issues without masking unrelated auth/network/server errors
+      if (
+        lowerMessage.includes('scope') ||
+        lowerMessage.includes('permission') ||
+        lowerMessage.includes('grant all requested')
+      ) {
         errorMessage = "Permissions missing. Please ensure you grant all requested permissions including payments and wallet address when authenticating.";
       }
       // Handle server errors
-      else if (errorMessage.includes('server error')) {
+      else if (lowerMessage.includes('server error')) {
         errorMessage = "Login failed: Server error. Please try again later.";
       }
       // Handle B4U Esports says messages

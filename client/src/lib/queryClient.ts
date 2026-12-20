@@ -3,18 +3,18 @@ import { piStorage } from "./pi-storage";
 
 // Determine the base URL for API requests
 const getApiBaseUrl = () => {
-  if (typeof window !== 'undefined') {
-    // In browser environment
-    if (import.meta.env.DEV) {
-      // In development, use relative URLs (will use proxy)
-      return '';
-    } else {
-      // In production, use the deployed Vercel app URL
-      return 'https://b4uesportspi.vercel.app';
-    }
+  const configuredBaseUrl = String(import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (configuredBaseUrl) {
+    return configuredBaseUrl;
   }
-  // For server-side rendering, use the Vercel URL
-  return 'https://b4uesportspi.vercel.app';
+  if (typeof window !== 'undefined') {
+    // Use same-origin relative URLs in both development and production
+    // so each deployment (Vercel / PiNet / preview) calls its own /api endpoints
+    // without cross-origin CORS failures.
+    return '';
+  }
+  // For non-browser contexts, use the primary production URL
+  return 'https://b4uesports-seven.vercel.app';
 };
 
 const API_BASE_URL = getApiBaseUrl();
@@ -94,7 +94,7 @@ export async function apiRequest(
       method,
       headers,
       body: data ? JSON.stringify(data) : undefined,
-      credentials: "include",
+      credentials: "same-origin",
       signal: controller.signal,
     });
 
@@ -154,7 +154,7 @@ export const getQueryFn: <T>(options: {
     try {
       const res = await fetch(fullUrl, {
         headers,
-        credentials: "include",
+        credentials: "same-origin",
         signal: controller.signal,
       });
 

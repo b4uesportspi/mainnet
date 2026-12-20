@@ -7387,11 +7387,49 @@ async function handleAdvertisementReview(req: VercelRequest, res: VercelResponse
 }
 
 // Update the main handler to include the new endpoint
+const ALLOWED_CORS_ORIGINS = new Set([
+  'https://b4uesports-seven.vercel.app',
+  'https://b4uesportspi.vercel.app',
+  'https://b4uesports.pinet.com',
+]);
+
+function isAllowedCorsOrigin(origin: string): boolean {
+  if (ALLOWED_CORS_ORIGINS.has(origin)) {
+    return true;
+  }
+  try {
+    const parsed = new URL(origin);
+    const hostname = parsed.hostname.toLowerCase();
+    if (parsed.protocol === 'https:' && (
+      hostname === 'minepi.com' ||
+      hostname.endsWith('.minepi.com') ||
+      hostname === 'pinet.com' ||
+      hostname.endsWith('.pinet.com')
+    )) {
+      return true;
+    }
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+      (hostname === 'localhost' || hostname === '127.0.0.1')) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Add CORS and CSP headers for Pi Browser and PiNet compatibility
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const requestOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+  if (requestOrigin && isAllowedCorsOrigin(requestOrigin)) {
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Vary', 'Origin');
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, x-admin-token');
   res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://*.minepi.com https://*.pinet.com minepi.com pinet.com;");
   
   // Handle preflight requests
