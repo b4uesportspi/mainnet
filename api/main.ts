@@ -2711,41 +2711,58 @@ async function handlePaymentComplete(req: VercelRequest, res: VercelResponse) {
     // Check payment status before attempting to complete
     try {
       console.log('Payment Complete endpoint: Checking payment status before completion');
-      const paymentStatusResponse = await axios.get(`https://api.minepi.com/v2/payments/${paymentId}`, {
+      const paymentStatusResponse = await axios.get(`https://api.minepi.com/v2/payments/${encodeURIComponent(paymentId)}`, {
         headers: {
           'Authorization': `Key ${PI_SERVER_API_KEY}`,
-        }
+        },
+        timeout: 10000,
       });
-      
-      if (paymentStatusResponse.status === 200) {
-        const paymentStatus = paymentStatusResponse.data;
-        console.log('Payment Complete endpoint: Payment status:', paymentStatus);
-        
-        // If the payment has already been completed on Pi, skip the complete call and continue to post-completion handling.
-        if (paymentStatus.status && paymentStatus.status.developer_completed) {
-          const verifiedTxid = paymentStatus.transaction?.txid;
-          if (!paymentStatus.status.transaction_verified || !verifiedTxid) {
-            return res.status(400).json({ message: 'Pi payment is not verified on-chain' });
-          }
-          if (verifiedTxid !== txid) {
-            return res.status(400).json({ message: 'Transaction ID does not match the verified Pi payment' });
-          }
-          console.log('Payment Complete endpoint: Payment already completed on Pi, skipping complete call');
-          skipPiComplete = true;
+
+      if (paymentStatusResponse.status !== 200) {
+        console.error('Payment Complete endpoint: Failed to get payment status:', paymentStatusResponse.status, paymentStatusResponse.data);
+        return res.status(502).json({ message: 'Failed to verify payment status with Pi Network' });
+      }
+
+      const paymentStatus = paymentStatusResponse.data;
+      if (!paymentStatus || typeof paymentStatus !== 'object') {
+        return res.status(502).json({ message: 'Invalid payment status response from Pi Network' });
+      }
+      console.log('Payment Complete endpoint: Payment status:', paymentStatus);
+
+      const isSandbox = process.env.PI_SANDBOX_MODE === 'true';
+      const expectedNetwork = isSandbox ? 'Pi Testnet' : 'Pi Network';
+      if (paymentStatus.direction && paymentStatus.direction !== 'user_to_app') {
+        return res.status(400).json({ message: 'Pi payment direction is invalid' });
+      }
+      if (paymentStatus.network && String(paymentStatus.network).trim().toLowerCase() !== expectedNetwork.toLowerCase()) {
+        return res.status(400).json({ message: `Pi payment network mismatch (expected ${expectedNetwork})` });
+      }
+      if (paymentStatus.status?.cancelled || paymentStatus.status?.user_cancelled) {
+        return res.status(400).json({ message: 'Pi payment was cancelled and cannot be completed' });
+      }
+
+      const verifiedTxid = paymentStatus.transaction?.txid;
+      if (paymentStatus.status?.developer_completed) {
+        if (!paymentStatus.status.transaction_verified || !paymentStatus.transaction?.verified || !verifiedTxid) {
+          return res.status(400).json({ message: 'Pi payment is not verified on-chain' });
         }
-        // Check if payment is approved by developer
-        else if (paymentStatus.status && !paymentStatus.status.developer_approved) {
+        if (verifiedTxid !== txid) {
+          return res.status(400).json({ message: 'Transaction ID does not match the verified Pi payment' });
+        }
+        console.log('Payment Complete endpoint: Payment already completed on Pi, skipping complete call');
+        skipPiComplete = true;
+      } else {
+        if (!paymentStatus.status?.developer_approved) {
           console.warn('Payment Complete endpoint: Payment not yet approved by developer, cannot complete');
           return res.status(400).json({ message: 'Payment not yet approved by developer' });
         }
-        else if (paymentStatus.status && !paymentStatus.status.transaction_verified) {
+        if (!paymentStatus.status?.transaction_verified || !paymentStatus.transaction?.verified) {
           console.warn('Payment Complete endpoint: Payment transaction not yet verified, cannot complete');
           return res.status(400).json({ message: 'Payment transaction not yet verified' });
         }
-      } else {
-        console.error('Payment Complete endpoint: Failed to get payment status:', paymentStatusResponse.status);
-        const statusErrorData = await paymentStatusResponse.data;
-        console.error('Payment Complete endpoint: Payment status error data:', statusErrorData);
+        if (!verifiedTxid || verifiedTxid !== txid) {
+          return res.status(400).json({ message: 'Transaction ID does not match the verified Pi payment' });
+        }
       }
     } catch (statusError: any) {
       console.error('Payment Complete endpoint: Payment status check failed:', statusError);
