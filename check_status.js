@@ -1,11 +1,17 @@
 import jwt from 'jsonwebtoken';
 
 const BASE = 'https://b4uesportspi.vercel.app';
-const OWNER_PI_UID = 'c8ade70c-7f39-4152-9b43-de252babfa80';
-const SECRET = '4d8bc6f0d7bdd59b5546ef8090c4b81af0ad11a5ef9dbe2f9c60346d40dfea6a80c2312bc688cfe2e48b9f81688bf764';
+const OWNER_PI_UID = process.env.OWNER_PI_UID;
+const OWNER_USER_ID = process.env.OWNER_USER_ID;
+const OWNER_PI_USERNAME = process.env.OWNER_PI_USERNAME;
+const SECRET = process.env.JWT_SECRET;
+
+if (!OWNER_PI_UID || !OWNER_USER_ID || !OWNER_PI_USERNAME || !SECRET) {
+  throw new Error('Set OWNER_PI_UID, OWNER_USER_ID, OWNER_PI_USERNAME, and JWT_SECRET before running this script.');
+}
 
 const token = jwt.sign(
-  { userId: 'f7957a67-829e-45f4-8c5b-19371661fa13', piUID: OWNER_PI_UID, username: 'rinzindo4ji' },
+  { userId: OWNER_USER_ID, piUID: OWNER_PI_UID, username: OWNER_PI_USERNAME },
   SECRET, { algorithm: 'HS256', expiresIn: '1h' }
 );
 
