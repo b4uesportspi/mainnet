@@ -97,7 +97,6 @@ try {
       for (const entry of entries) {
         const srcPath = join(src, entry.name);
         const destPath = join('dist', dest, entry.name);
-        console.log(`Copying ${srcPath} to ${destPath}`);
 
         if (entry.isDirectory()) {
           copyClientPublicDir(join(src, entry.name), join(dest, entry.name));
