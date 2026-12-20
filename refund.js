@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import jwt from 'jsonwebtoken';
 
 const BASE = 'https://b4uesportspi.vercel.app';
